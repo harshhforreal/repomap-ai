@@ -112,7 +112,7 @@ With no generation model configured, the Q&A panel returns the best matching pas
 
 Core API packages are pinned in `backend/requirements.txt`; optional model and MCP packages have their own requirement files. Frontend packages are pinned in `package.json` and `package-lock.json`. The separate `fastmcp` PyPI package is used (PrefectHQ's FastMCP v2 API), not similarly named adapters. The user-facing website only talks to FastAPI.
 
-## Design notes for an interview
+## Design notes.
 
 - **FastAPI** keeps the HTTP boundary typed and small; reusable repository and RAG logic lives outside the route handlers.
 - **Python AST and Tree-sitter** make graph edges explainable and repeatable. Resolution is intentionally conservative: unresolved aliases and external packages do not become invented links.
