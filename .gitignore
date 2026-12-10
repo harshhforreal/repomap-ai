@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.repomap/
+backend/.repomap/
+.taste-skill/
+outputs/
+work/

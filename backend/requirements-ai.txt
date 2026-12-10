@@ -1,0 +1,8 @@
+# Optional local vector search and generation stack. Requires additional model downloads.
+-r requirements.txt
+langchain-text-splitters==0.3.7
+langchain-huggingface==0.1.2
+langchain-chroma==0.2.2
+chromadb==0.6.3
+sentence-transformers==3.4.1
+transformers==4.49.0
