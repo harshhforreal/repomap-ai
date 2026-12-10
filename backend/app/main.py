@@ -33,3 +33,6 @@ async def ask(request:AskRequest):
     if not get_cached(request.repo):raise HTTPException(404,"Analyze this repository before asking a question.")
     try:return ask_repository(request.repo,request.question)
     except ValueError as e:raise HTTPException(400,str(e))
+
+# Vercel serves the compiled Vite UI and the API from this FastAPI app.
+app.frontend("/", directory="dist")
