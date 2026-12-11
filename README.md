@@ -1,51 +1,24 @@
 # RepoMap AI
 
-## What it does
+## Why It Exists
 
-RepoMap AI analyzes a public GitHub repository and shows its files as an interactive dependency graph. It detects local imports in Python, JavaScript, and TypeScript, lets you filter and inspect files, and answers questions about the repository with source citations.
+Understanding an unfamiliar codebase takes time. RepoMap AI makes the structure easier to see by mapping how files connect, so developers can find their way around a repository and understand changes with less guesswork.
 
-Live app: [repomap-ai-app.vercel.app](https://repomap-ai-app.vercel.app)
+## What It Does
 
-## What it uses
+RepoMap AI analyzes a public GitHub repository and displays its files as an interactive dependency graph. It detects local imports in Python, JavaScript, and TypeScript, lets you search and filter the graph, and provides file previews. Ask AI answers questions about the analyzed code and includes source citations.
+
+## What It Uses
 
 - **Frontend:** React, TypeScript, Vite, React Flow, and Dagre
 - **API:** Python and FastAPI
 - **Repository analysis:** GitHub REST API, Python AST, and Tree-sitter
-- **Code Q&A:** LangGraph and LangChain, with local Hugging Face embeddings and Chroma support
+- **Code Q&A:** LangGraph and LangChain, with Hugging Face embeddings and Chroma support
 - **Hosting:** Vercel
 
-## How to use it
+## How to Use the App
 
-Open the [live app](https://repomap-ai-app.vercel.app), paste a public GitHub repository URL, and choose **Analyze repository**. Explore the dependency graph, search or filter files, and select a file to view its source and connections. Use **Ask AI** to ask questions about the analyzed codebase.
-
-To run it locally, use Node.js 20+ and Python 3.11+.
-
-1. Install and build the frontend from the project root:
-
-   ```bash
-   npm install
-   npm run build
-   ```
-
-2. Create and activate a Python environment, install the API packages, and start FastAPI from the project root:
-
-   ```bash
-   python -m venv .venv
-   ```
-
-   Activate the environment (`.venv\\Scripts\\Activate.ps1` in Windows PowerShell, or `source .venv/bin/activate` on macOS/Linux), then run:
-
-   ```bash
-   python -m pip install -r backend/requirements.txt
-   uvicorn backend.app.main:app --reload --port 8000
-   ```
-
-3. In a second terminal, start the frontend:
-
-   ```bash
-   npm run dev
-   ```
-
-Open the local frontend address printed by Vite (usually `http://localhost:5173`). The frontend sends API requests to the local FastAPI server on port 8000.
-
-For optional local vector search and text generation, install `backend/requirements-ai.txt` in the same Python environment. Model files are downloaded on first use.
+1. Open the [RepoMap AI app](https://repomap-ai-app.vercel.app).
+2. Paste a public GitHub repository URL and select **Analyze repository**.
+3. Explore the map. Search for files, filter by language or relationship, and select a node to inspect its source and connections.
+4. Open **Ask AI** and ask a question about the repository. Review the cited files in the answer to see its supporting code.
